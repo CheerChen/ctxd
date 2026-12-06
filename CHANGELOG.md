@@ -1,6 +1,6 @@
 # Changelog
 
-## [Unreleased]
+## [0.6.3]
 
 ### Added
 * **`--only comments` for Confluence and Jira** ([#1](https://github.com/CheerChen/ctxd/issues/1)) : following a discussion meant re-exporting the whole issue or page, so an agent re-read the body it already had to find a new reply — on real issues with comments, the comments were about half of the export, and on a reviewed design page a quarter (25.9 KB → 6.1 KB). `--only comments` requests only the comments plus the header fields (Jira: `fields=summary,status,assignee,updated`; Confluence: the page without `body-format`), and skips attachments. The header states status / version, the last update and the latest comment time, and says when the issue or page changed after its latest comment, so a stale body in context is detectable. Jira comments edited after posting show `(edited <time>)`; Confluence inline comments keep the quoted selection but drop `(Line N)`, which points into the body. Output is always one file: `-O` writes `jira-<KEY>.comments.md` / `confluence-<id>.comments.md`. Slack and PR URLs, and `-r`, `-i`, `--all-attachments`, are usage errors.
