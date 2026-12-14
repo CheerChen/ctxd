@@ -76,6 +76,10 @@ ctxd '<url>' -f text --recurse-depth 1
 
 Confluence page tree:
 
+Before reviewing a Confluence page, list all descendants from the tree export
+and check relevant child pages before calling an issue unresolved. If the tree
+is incomplete, say so in the review.
+
 ```bash
 ctxd '<confluence-url>' -f text -r -O
 ```
